@@ -1,0 +1,5 @@
+scheduler,stutter_pct,one_pct_low,audio_late_pct,audio_p99,bg_cores,display_latency,render_fps,browser_latency,game_cores
+Round Robin,9.867,30.0,0.0,2.375,1.982,22.684,68.028,7.005,1.82
+Fair (CFS-like),2.996,30.0,0.0,1.25,1.81,19.851,79.51,4.895,1.987
+Static Game Priority,0.113,60.0,0.515,4.551,1.016,14.405,104.672,8.271,2.783
+Game Mode (ours),0.096,60.0,0.0,0.5,1.797,21.993,79.532,4.569,2.003

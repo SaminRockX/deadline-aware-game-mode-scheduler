@@ -1,0 +1,5 @@
+variant,stutter_pct,audio_late_pct,bg_cores,display_latency
+Game Mode (full),0.096,0.0,1.797,21.993
+– without slack (always boost game),0.242,0.0,1.448,14.882
+– without Discord deadline,0.15,0.0,1.797,21.953
+Fair (CFS-like) = neither,2.996,0.0,1.81,19.851
