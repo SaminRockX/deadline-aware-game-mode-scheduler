@@ -12,7 +12,7 @@
 ## 🎬 Video demo
 
 
-[![Watch the demo](https://youtu.be/dcZ7H7vpHfA)
+![Watch the demo](https://youtu.be/dcZ7H7vpHfA)
 
 *Click to watch the demo.*
 
