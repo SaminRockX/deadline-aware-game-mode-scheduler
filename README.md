@@ -1,4 +1,4 @@
-# 🎮 Deadline-Aware Game Mode Scheduler
+# Deadline-Aware Game Mode Scheduler
 
 **Author:** Sheikh Muhammad Sayeed Abdullah · **ID:** 2312585042
 
@@ -13,7 +13,7 @@
 
 ---
 
-## 🎬 Video demo
+## Video demo
 
 [![Watch the demo](https://img.youtube.com/vi/dcZ7H7vpHfA/maxresdefault.jpg)](https://www.youtube.com/watch?v=dcZ7H7vpHfA)
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 🧩 The problem every gamer knows
+## The problem every gamer knows
 
 While you play, your CPU is also running Discord, a browser, and often a big update or antivirus scan. The OS scheduler has to share 4 cores between all of them.
 
@@ -32,7 +32,7 @@ While you play, your CPU is also running Discord, a browser, and often a big upd
 
 A 60 Hz monitor only shows **one new frame every 16.7 ms**. Extra frames are never seen, so the CPU spent on them is wasted.
 
-## 💡 The idea
+## The idea
 
 > **Not all game work is urgent. Only the work for the next frame is, and only when its deadline gets close.**
 
@@ -40,8 +40,8 @@ The scheduler has two classes:
 
 | Class | Who | Order |
 |---|---|---|
-| 🔴 **Urgent** | Discord audio packets (5 ms deadline) · game frame work **when slack is low** | Earliest deadline first (EDF) |
-| ⚪ **Fair** | Game frame work **with slack** · game asset streaming · browser · update | Linux CFS-style fair share |
+| **Urgent** | Discord audio packets (5 ms deadline) · game frame work **when slack is low** | Earliest deadline first (EDF) |
+| **Fair** | Game frame work **with slack** · game asset streaming · browser · update | Linux CFS-style fair share |
 
 ```
 slack = frame deadline − now − estimated time to finish the frame
@@ -52,7 +52,7 @@ slack < 12 ms  →  the frame becomes URGENT and runs first
 - **Frame deadline** = the next screen refresh that needs a new frame (vsync-aligned)
 - **Time to finish** is *predicted*, not known: a moving average of past frames, scaled up if the current frame's first stage is running long (a "heavy" frame)
 
-## 📊 Results
+## Results
 
 Average of **20 runs** (20 s each, 4 cores, 60 Hz monitor, game + Discord + browser + update):
 
@@ -63,9 +63,9 @@ Average of **20 runs** (20 s each, 4 cores, 60 Hz monitor, game + Discord + brow
 | Static Game Priority | 0.11 | 0.52 | 1.02 | **14.4** |
 | **Game Mode (ours)** | **0.10** | **0.00** | 1.80 | 22.0 |
 
-- 🎮 **97% less stutter** than fair (CFS-like) scheduling, as smooth as static high priority
-- ⬇️ **+77% faster background update** than static high priority
-- 🎧 **0 late Discord voice packets** (static priority: 0.52%)
+ **97% less stutter** than fair (CFS-like) scheduling, as smooth as static high priority
+ **+77% faster background update** than static high priority
+ **0 late Discord voice packets** (static priority: 0.52%)
 
 ### What the player sees
 ![Screen timeline](results/2_screen_timeline.png)
@@ -91,7 +91,7 @@ Average of **20 runs** (20 s each, 4 cores, 60 Hz monitor, game + Discord + brow
 
 **Slack is the key idea:** it raises update speed from 1.45 to 1.80 cores with no loss in smoothness. The Discord deadline adds little here, because fair scheduling already gives waking audio threads a head start.
 
-## 🛠️ Skills demonstrated
+## Skills demonstrated
 
 - **Operating systems:** Round Robin, Linux CFS (vruntime, min_vruntime, sleeper bonus), static priority, EDF real-time scheduling, slack/laxity, frame pacing and vsync, priority classes
 - **Systems modelling:** a 4-core tick-based simulator with a game engine frame pipeline (logic → parallel jobs → render), periodic audio, and phased background load
@@ -99,18 +99,18 @@ Average of **20 runs** (20 s each, 4 cores, 60 Hz monitor, game + Discord + brow
 - **Debugging:** found and fixed a CFS wake-up starvation bug the same way Linux does (global `min_vruntime`)
 - **Python:** NumPy, Matplotlib, modular code
 
-## 📁 Project structure
+## Project structure
 
 | File | Purpose |
 |---|---|
 | `config.py` | Cores, refresh rate, game/Discord/update workload |
 | `simulator.py` | 4-core simulator, game frame pipeline, screen and metrics |
-| `schedulers.py` | Round Robin, Fair (CFS-like), Static priority, ⭐ **Game Mode (ours)** |
+| `schedulers.py` | Round Robin, Fair (CFS-like), Static priority, **Game Mode (ours)** |
 | `main.py` | All experiments and figures |
 | `demo.py` | 2-second live demo for presentations |
 | `results/` | Figures, `comparison.csv`, `ablation.csv` |
 
-## ▶️ Run it
+## Run it
 
 ```bash
 pip install -r requirements.txt
@@ -118,7 +118,7 @@ python main.py
 ```
 A full run takes about 2 minutes. For a quick 2-second demo, run `python demo.py`. Fixed seeds make every run produce the same results.
 
-## ⚠️ Limitations and future work
+## Limitations and future work
 
 - **+7.6 ms input-to-screen latency** vs. static priority: frames are finished "just in time", so a shown frame is a little older. Competitive e-sports players may prefer static priority. Lowering the margin trades update speed for responsiveness.
 - **Simulation only:** game work is modelled, not measured from a real game. Frame stages are assumed known to the OS (a real version would need a hint from the game or graphics driver).
