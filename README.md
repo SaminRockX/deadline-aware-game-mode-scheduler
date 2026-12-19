@@ -3,7 +3,7 @@
 > **Why does my game stutter when Windows Update runs? And why does my download freeze when I give the game High priority?**
 > This project builds a CPU scheduler that fixes both: **smooth 60 FPS, clear Discord voice, and +77% faster background updates** than giving the game static high priority.
 
-*Operating System Design — Optimization Project*
+*Operating System Design (Optimization Project)*
 
 ![Python](https://img.shields.io/badge/Python-3.9+-blue) ![Topic](https://img.shields.io/badge/Topic-CPU%20Scheduling-orange) ![Sim](https://img.shields.io/badge/4--core-Simulation-green)
 
