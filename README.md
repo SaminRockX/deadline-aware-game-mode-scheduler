@@ -1,5 +1,7 @@
 # 🎮 Deadline-Aware Game Mode Scheduler
 
+**Author:** Sheikh Muhammad Sayeed Abdullah · **ID:** 2312585042
+
 > **Why does my game stutter when Windows Update runs? And why does my download freeze when I give the game High priority?**
 > This project builds a CPU scheduler that fixes both: **smooth 60 FPS, clear Discord voice, and +77% faster background updates** than giving the game static high priority.
 
@@ -121,7 +123,3 @@ A full run takes about 2 minutes. For a quick 2-second demo, run `python demo.py
 - **+7.6 ms input-to-screen latency** vs. static priority: frames are finished "just in time", so a shown frame is a little older. Competitive e-sports players may prefer static priority. Lowering the margin trades update speed for responsiveness.
 - **Simulation only:** game work is modelled, not measured from a real game. Frame stages are assumed known to the OS (a real version would need a hint from the game or graphics driver).
 - **Next:** implement it on real Linux with `sched_ext` (eBPF) and a frame-deadline hint from the game; support variable-refresh (G-Sync/FreeSync) displays.
-
----
-*Author: Sheikh Muhammad Sayeed Abdullah*
-*ID: 2312585042*
