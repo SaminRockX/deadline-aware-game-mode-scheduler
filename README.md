@@ -15,7 +15,7 @@
 
 [![Watch the demo](https://img.youtube.com/vi/dcZ7H7vpHfA/maxresdefault.jpg)](https://www.youtube.com/watch?v=dcZ7H7vpHfA)
 
-*Click the image to watch the demo (2–5 minutes).*
+*Click the image to watch the demo.*
 
 ---
 
@@ -124,3 +124,4 @@ A full run takes about 2 minutes. For a quick 2-second demo, run `python demo.py
 
 ---
 *Author: Sheikh Muhammad Sayeed Abdullah*
+ID: 2312585042
