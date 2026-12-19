@@ -12,9 +12,9 @@
 ## 🎬 Video demo
 
 
-[![Watch the demo]([https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID](https://youtu.be/dcZ7H7vpHfA))
+[![Watch the demo](https://youtu.be/dcZ7H7vpHfA)
 
-*Click the image to watch the demo (2–5 minutes).*
+*Click to watch the demo.*
 
 ---
 
