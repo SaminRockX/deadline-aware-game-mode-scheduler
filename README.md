@@ -5,6 +5,13 @@
 > **Why does my game stutter when Windows Update runs? And why does my download freeze when I give the game High priority?**
 > This project builds a CPU scheduler that fixes both: **smooth 60 FPS, clear Discord voice, and +77% faster background updates** than giving the game static high priority.
 
+This is not a classic FCFS / SJF / Round Robin comparison. It is a new scheduler design that solves a real problem:
+
+Real-world problem: game stutter during updates, and frozen downloads or broken voice when the game gets High priority
+Own algorithm: frame-deadline slack decides when game work becomes urgent (EDF) and when it shares fairly (CFS-style)
+Real baselines: compared against a Linux CFS-style scheduler and Windows-style static high priority
+Multi-objective optimization: smoothness, voice latency, and background throughput at the same time
+Measured, not claimed: 20 runs per scheduler, a parameter sweep, an ablation study, and an honest trade-off
 
 *Operating System Design (Optimization Project)*
 
@@ -13,13 +20,6 @@
 ![Live demo in the terminal](assets/demo_cmd.gif)
 
 ---
-This is not a classic FCFS / SJF / Round Robin comparison. It is a new scheduler design that solves a real problem:
-
-Real-world problem: game stutter during updates, and frozen downloads or broken voice when the game gets High priority
-Own algorithm: frame-deadline slack decides when game work becomes urgent (EDF) and when it shares fairly (CFS-style)
-Real baselines: compared against a Linux CFS-style scheduler and Windows-style static high priority
-Multi-objective optimization: smoothness, voice latency, and background throughput at the same time
-Measured, not claimed: 20 runs per scheduler, a parameter sweep, an ablation study, and an honest trade-off
 
 ## Video demo
 
